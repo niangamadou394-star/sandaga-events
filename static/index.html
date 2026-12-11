@@ -44,34 +44,36 @@ main{padding:0 18px 60px;margin-top:-20px;position:relative}
 label.f{display:block;font-weight:700;font-size:.93rem;margin-bottom:6px}
 label.f em{color:var(--or);font-style:normal}
 .hint{font-weight:500;color:var(--mu);font-size:.82rem;margin-top:5px}
-input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;font-size:1rem;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--es);min-height:50px}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;font-size:1rem;padding:12px 2px;border:0;border-bottom:2px solid #D8C3AA;border-radius:0;background:transparent;color:var(--es);min-height:48px}
 textarea{min-height:120px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px rgba(226,118,46,.2)}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--or)}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label{border:1.5px solid var(--es);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center;user-select:none}
-.seg input:checked+label{background:var(--es);color:var(--crw)}
-.seg input:focus-visible+label{box-shadow:0 0 0 3px rgba(226,118,46,.45)}
-.file{border:2px dashed var(--line);border-radius:14px;padding:16px;background:#fff;position:relative}
-.file.has{border-color:var(--ok);border-style:solid}
+.seg{gap:6px 22px}
+.seg label{padding:8px 0;font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:9px;user-select:none;color:var(--mu)}
+.seg label:before{content:"";width:18px;height:18px;border-radius:50%;background:#E3D2BD;flex:none;transition:background .15s}
+.seg input:checked+label{color:var(--es)}
+.seg input:checked+label:before{background:var(--or);box-shadow:inset 0 0 0 4px #F6ECDC}
+.seg input:focus-visible+label{text-decoration:underline;text-decoration-color:var(--or)}
+.file{padding:4px 0;position:relative}
+.file input::file-selector-button{font:inherit;font-weight:700;background:var(--es);color:var(--crw);border:0;border-radius:10px;padding:10px 16px;margin-right:12px;cursor:pointer}
 .file input{width:100%;font:inherit;font-size:.9rem}
 .file .name{font-size:.85rem;color:var(--ok);font-weight:600;margin-top:6px;word-break:break-all}
 .check{display:flex;gap:12px;align-items:flex-start;font-size:.93rem;margin-top:12px;cursor:pointer}
 .check input{width:22px;height:22px;accent-color:var(--or);flex:none;margin-top:1px}
-.sec{font-family:'Bebas Neue';font-size:1.6rem;letter-spacing:.03em;margin:26px 0 12px;padding-top:18px;border-top:1.5px solid var(--line)}
+.sec{font-family:'Bebas Neue';font-size:1.6rem;letter-spacing:.03em;margin:30px 0 10px;color:var(--or)}
 .sec:first-of-type{border-top:0;padding-top:0;margin-top:6px}
 .counter{text-align:right;font-size:.78rem;color:var(--mu)}
-button.go{width:100%;margin-top:24px;background:var(--or);color:var(--crw);font:inherit;font-weight:800;font-size:1.1rem;border:0;border-radius:14px;padding:17px;cursor:pointer;box-shadow:6px 6px 0 var(--es);transition:transform .12s}
-button.go:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--es)}
+button.go{width:100%;margin-top:24px;background:var(--or);color:var(--crw);font:inherit;font-weight:800;font-size:1.1rem;border:0;border-radius:14px;padding:17px;cursor:pointer;transition:opacity .12s}
+button.go:active{opacity:.85}
 button.go:disabled{opacity:.6;cursor:wait}
 .msg{margin-top:14px;padding:12px 14px;border-radius:12px;font-weight:600;font-size:.93rem;display:none}
-.msg.err{display:block;background:#FBE9E7;color:var(--err)}
-.closed{background:var(--es);color:var(--crw);border-radius:16px;padding:22px;text-align:center;font-weight:600}
+.msg.err{display:block;color:var(--err);padding:0}
+.closed{color:var(--es);font-family:Caveat,cursive;font-size:2rem;text-align:center;padding:10px 0}
 .hp{position:absolute;left:-9999px}
 footer{background:var(--es);color:#D6BEA8;text-align:center;padding:30px 18px;font-size:.88rem}
 footer .tag{font-family:Caveat,cursive;color:var(--or);font-size:1.9rem;display:block;margin-bottom:8px}
-.pills{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}
-.pills span{border:1.5px solid #6E5442;border-radius:999px;padding:5px 13px;font-weight:700;color:var(--crw)}
+.pills{margin-top:10px;font-weight:700;color:var(--crw);letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -177,7 +179,7 @@ footer .tag{font-family:Caveat,cursive;color:var(--or);font-size:1.9rem;display:
 <footer>
   <span class="tag">De l'idée à l'entreprise, ose entreprendre !</span>
   Comité d'organisation · AMESEG
-  <div class="pills"><span>UFR SEG</span><span>IPSL</span><span>AGRO</span><span>Incubateur</span></div>
+  <div class="pills">UFR SEG · IPSL · AGRO · Incubateur</div>
 </footer>
 
 <script>
