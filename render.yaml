@@ -16,6 +16,8 @@ services:
           property: connectionString
       - key: ADMIN_PASSWORD
         generateValue: true
+      - key: ADMIN_TOKEN
+        sync: false
 databases:
   - name: cafe-entrepreneurial-db
     plan: free

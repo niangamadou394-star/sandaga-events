@@ -11,6 +11,7 @@ STATIC = os.path.join(HERE, "static")
 DB_URL = os.environ.get("DATABASE_URL", "")
 ADMIN_USER = "comite"
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
+ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "")
 # Fin du 16 décembre 2026, heure de Dakar (GMT)
 DEADLINE = dt.datetime(2026, 12, 17, 0, 0, tzinfo=dt.timezone.utc)
 
@@ -117,6 +118,9 @@ def candidature():
 def admin_required(fn):
     @wraps(fn)
     def wrap(*a, **kw):
+        k = request.args.get("k", "")
+        if ADMIN_TOKEN and len(ADMIN_TOKEN) >= 20 and hmac.compare_digest(k, ADMIN_TOKEN):
+            return fn(*a, **kw)
         auth = request.authorization
         ok = (auth is not None and ADMIN_PASSWORD and auth.username == ADMIN_USER
               and hmac.compare_digest(auth.password or "", ADMIN_PASSWORD))
@@ -144,10 +148,12 @@ def admin():
         k = (r["data"].get("composante"), r["data"].get("niveau"))
         counts[k] = counts.get(k, 0) + 1
     recap = " · ".join(f"{c} {n} : {v}" for (c, n), v in sorted(counts.items())) or "Aucune candidature"
+    k = request.args.get("k", "")
+    q = f"?k={esc(k)}" if k else ""
     trs = []
     for r in rows:
         d = r["data"]
-        links = " ".join(f'<a href="/admin/fichier/{f["id"]}">{esc(FILE_FIELDS.get(f["champ"], f["champ"]))}</a>'
+        links = " ".join(f'<a href="/admin/fichier/{f["id"]}{q}">{esc(FILE_FIELDS.get(f["champ"], f["champ"]))}</a>'
                          for f in byc.get(r["id"], []))
         date = r["created_at"].astimezone(dt.timezone.utc).strftime("%d/%m %H:%M")
         trs.append(f"<tr><td>{r['id']}</td><td>{date}</td><td><b>{esc(d.get('prenom'))} {esc(d.get('nom'))}</b><br>"
@@ -156,7 +162,7 @@ def admin():
                    f"<td><b>{esc(d.get('titre_projet'))}</b><br><small>{esc(d.get('secteur'))} · {esc(d.get('stade'))}</small>"
                    f"<p>{esc(d.get('resume_projet'))}</p></td><td>{links}</td></tr>")
     html = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Candidatures - Café Entrepreneurial</title><style>
+<meta name="robots" content="noindex,nofollow"><title>Candidatures - Café Entrepreneurial</title><style>
 body{{font-family:system-ui,sans-serif;margin:0;background:#F6ECDC;color:#341E14}}header{{background:#341E14;color:#FFFAF2;padding:18px 20px}}
 h1{{margin:0;font-size:1.4rem}}.bar{{padding:14px 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}}
 a.btn{{background:#E2762E;color:#fff;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:700}}
@@ -164,7 +170,7 @@ a.btn{{background:#E2762E;color:#fff;padding:9px 16px;border-radius:999px;text-d
 td,th{{border:1px solid #E2D2BE;padding:8px;vertical-align:top;text-align:left}}th{{background:#4E2E1E;color:#fff}}
 td p{{margin:6px 0 0;max-width:420px}}td a{{display:block;color:#BE581E;font-weight:600}}</style></head><body>
 <header><h1>Café Entrepreneurial · {len(rows)} candidature(s)</h1></header>
-<div class="bar"><a class="btn" href="/admin/export.csv">Exporter en CSV</a><span>{esc(recap)}</span></div>
+<div class="bar"><a class="btn" href="/admin/export.csv{q}">Exporter en CSV</a><span>{esc(recap)}</span></div>
 <div class="wrap"><table><tr><th>#</th><th>Date (GMT)</th><th>Candidat</th><th>Parcours</th><th>Projet</th><th>Pièces</th></tr>
 {''.join(trs)}</table></div></body></html>"""
     return html
