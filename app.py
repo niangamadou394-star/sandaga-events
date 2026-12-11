@@ -36,8 +36,27 @@ def init_db():
             champ TEXT NOT NULL, nom TEXT NOT NULL, mime TEXT, contenu BYTEA NOT NULL)""")
 
 
-if DB_URL:
-    init_db()
+_ready = False
+
+
+def ensure_db():
+    global _ready
+    if not _ready:
+        init_db()
+        _ready = True
+
+
+@app.before_request
+def _init():
+    if request.path.startswith(("/candidature", "/admin")):
+        ensure_db()
+
+
+try:
+    if DB_URL:
+        ensure_db()
+except Exception as e:  # base pas encore prête : on réessaiera à la première requête
+    print("init_db différé :", e)
 
 
 @app.get("/")
