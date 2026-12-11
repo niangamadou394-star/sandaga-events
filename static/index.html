@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Entrepreneurial & The Best Project - Candidature</title>
+<meta name="description" content="Dépose ton dossier de candidature au Café Entrepreneurial & The Best Project. Étudiants L2, L3 et Master de l'UFR SEG, de l'IPSL et d'AGRO.">
+<meta name="theme-color" content="#341E14">
+<meta property="og:title" content="Café Entrepreneurial & The Best Project">
+<meta property="og:description" content="Appel à candidatures : 55 places. Date limite le 16 décembre 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@700&family=DM+Serif+Display:ital@1&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--es:#341E14;--es2:#4E2E1E;--cr:#F6ECDC;--crw:#FFFAF2;--or:#E2762E;--ord:#BE581E;--mu:#785C48;--line:#E2D2BE;--ok:#2F7A4A;--err:#B3261E}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Montserrat,system-ui,sans-serif;background:var(--cr);color:var(--es);line-height:1.5;-webkit-font-smoothing:antialiased}
+.hero{background:linear-gradient(180deg,var(--es),var(--es2));color:var(--crw);padding:28px 22px 90px;position:relative;overflow:hidden;clip-path:ellipse(140% 100% at 50% 0%)}
+.wrap{max-width:860px;margin:0 auto}
+.logo{display:inline-block;background:var(--crw);border-radius:14px;padding:9px 14px}
+.logo img{height:46px;display:block}
+.kicker{font-family:Caveat,cursive;color:var(--or);font-size:2.2rem;margin-top:36px;transform:rotate(-2deg);display:inline-block}
+h1{font-family:'DM Serif Display',serif;font-style:italic;font-weight:400;font-size:clamp(4.2rem,17vw,8.5rem);line-height:.9}
+.h1b{font-family:Montserrat;font-weight:800;color:var(--or);font-size:clamp(1.7rem,7vw,3.4rem);letter-spacing:.02em;line-height:1.05}
+.h1c{font-family:Caveat,cursive;font-size:clamp(2rem,7vw,3.2rem);display:inline-block;border-bottom:4px solid var(--or);line-height:1.1;margin-top:6px}
+.cup{position:absolute;right:-60px;top:30px;width:300px;height:300px;border-radius:50%;background:var(--crw);opacity:.08}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{border:1.5px solid rgba(255,250,242,.35);border-radius:999px;padding:7px 15px;font-weight:600;font-size:.92rem}
+.chip.hot{background:var(--or);border-color:var(--or)}
+main{padding:0 18px 60px;margin-top:-50px;position:relative}
+.card{background:var(--crw);border-radius:22px;padding:28px 22px;box-shadow:10px 10px 0 var(--es);margin-bottom:28px;border:1.5px solid var(--line)}
+.card h2{font-family:Caveat,cursive;color:var(--or);font-size:2.3rem;line-height:1;margin-bottom:6px}
+.card p.lead{color:var(--mu);font-size:.95rem;margin-bottom:18px}
+.tl{list-style:none;border-left:3px solid var(--line);margin-left:8px}
+.tl li{position:relative;padding:0 0 16px 22px}
+.tl li:before{content:"";position:absolute;left:-10px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--es);box-shadow:0 0 0 4px var(--crw)}
+.tl li.o:before{background:var(--or)}
+.tl b{font-family:'Bebas Neue';font-size:1.7rem;font-weight:400;display:block;line-height:1}
+.tl span{font-weight:600}
+.tl small{display:block;color:var(--mu)}
+.tl .dl{color:var(--or);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.full{grid-column:1/-1}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label.f{display:block;font-weight:700;font-size:.93rem;margin-bottom:6px}
+label.f em{color:var(--or);font-style:normal}
+.hint{font-weight:500;color:var(--mu);font-size:.82rem;margin-top:5px}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;font-size:1rem;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--es);min-height:50px}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px rgba(226,118,46,.2)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{border:1.5px solid var(--es);border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center;user-select:none}
+.seg input:checked+label{background:var(--es);color:var(--crw)}
+.seg input:focus-visible+label{box-shadow:0 0 0 3px rgba(226,118,46,.45)}
+.file{border:2px dashed var(--line);border-radius:14px;padding:16px;background:#fff;position:relative}
+.file.has{border-color:var(--ok);border-style:solid}
+.file input{width:100%;font:inherit;font-size:.9rem}
+.file .name{font-size:.85rem;color:var(--ok);font-weight:600;margin-top:6px;word-break:break-all}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:.93rem;margin-top:12px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--or);flex:none;margin-top:1px}
+.sec{font-family:'Bebas Neue';font-size:1.6rem;letter-spacing:.03em;margin:26px 0 12px;padding-top:18px;border-top:1.5px solid var(--line)}
+.sec:first-of-type{border-top:0;padding-top:0;margin-top:6px}
+.counter{text-align:right;font-size:.78rem;color:var(--mu)}
+button.go{width:100%;margin-top:24px;background:var(--or);color:var(--crw);font:inherit;font-weight:800;font-size:1.1rem;border:0;border-radius:14px;padding:17px;cursor:pointer;box-shadow:6px 6px 0 var(--es);transition:transform .12s}
+button.go:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--es)}
+button.go:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:14px;padding:12px 14px;border-radius:12px;font-weight:600;font-size:.93rem;display:none}
+.msg.err{display:block;background:#FBE9E7;color:var(--err)}
+.closed{background:var(--es);color:var(--crw);border-radius:16px;padding:22px;text-align:center;font-weight:600}
+.hp{position:absolute;left:-9999px}
+footer{background:var(--es);color:#D6BEA8;text-align:center;padding:30px 18px;font-size:.88rem}
+footer .tag{font-family:Caveat,cursive;color:var(--or);font-size:1.9rem;display:block;margin-bottom:8px}
+.pills{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pills span{border:1.5px solid #6E5442;border-radius:999px;padding:5px 13px;font-weight:700;color:var(--crw)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="cup" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="logo"><img src="/logo.png" alt="AMESEG"></span><br>
+    <span class="kicker">Appel à candidatures</span>
+    <h1>Café</h1>
+    <div class="h1b">ENTREPRENEURIAL</div>
+    <span class="h1c">&amp; The Best Project</span>
+    <div class="facts">
+      <span class="chip hot">Date limite : 16 décembre 2026</span>
+      <span class="chip">55 places</span>
+      <span class="chip">Formation gratuite</span>
+      <span class="chip">L2 · L3 · Master</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>Le programme</h2>
+    <p class="lead">Une formation par les enseignants de l'UFR SEG, environ deux mois de préparation accompagnée, puis un pitch devant jury. Le meilleur projet reçoit un certificat de lauréat et une mise en relation avec des sociétés financières.</p>
+    <ul class="tl">
+      <li class="o"><b>14 au 16 déc. 2026</b><span>Dépôt des dossiers</span><small class="dl">Date limite : 16 décembre 2026</small></li>
+      <li><b>24 déc. 2026</b><span>Sélection des 5 finalistes</span></li>
+      <li><b>Janvier 2027</b><span>Formation gratuite</span><small>Étude de marché, marketing, finance, économétrie, cadre juridique, pitch</small></li>
+      <li class="o"><b>13 mars 2027</b><span>Grande finale</span><small>Pitch devant jury et remise du certificat</small></li>
+    </ul>
+  </section>
+
+  <section class="card" id="candidater">
+    <h2>Ton dossier</h2>
+    <p class="lead">Tous les champs marqués <em style="color:var(--or);font-style:normal">*</em> sont obligatoires. Les fichiers doivent faire moins de 8 Mo au total.</p>
+    <div id="closed" class="closed" hidden>Les candidatures sont closes depuis le 16 décembre 2026. Merci à toutes et à tous !</div>
+
+    <form id="f" name="candidature-cafe-entrepreneurial" method="POST" enctype="multipart/form-data" action="/candidature">
+      <p class="hp"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+      <div class="sec">1. Identité</div>
+      <div class="grid">
+        <div><label class="f" for="prenom">Prénom <em>*</em></label><input id="prenom" type="text" name="prenom" required autocomplete="given-name"></div>
+        <div><label class="f" for="nom">Nom <em>*</em></label><input id="nom" type="text" name="nom" required autocomplete="family-name"></div>
+        <div><label class="f" for="tel">Téléphone (WhatsApp) <em>*</em></label><input id="tel" type="tel" name="telephone" required placeholder="77 000 00 00" autocomplete="tel"></div>
+        <div><label class="f" for="email">E-mail <em>*</em></label><input id="email" type="email" name="email" required autocomplete="email"></div>
+        <div class="full"><label class="f" for="carte">Numéro de carte d'étudiant <em>*</em></label><input id="carte" type="text" name="numero_carte_etudiant" required></div>
+      </div>
+
+      <div class="sec">2. Parcours</div>
+      <label class="f">Composante <em>*</em></label>
+      <div class="seg">
+        <input type="radio" id="c1" name="composante" value="UFR SEG" required><label for="c1">UFR SEG</label>
+        <input type="radio" id="c2" name="composante" value="IPSL"><label for="c2">IPSL</label>
+        <input type="radio" id="c3" name="composante" value="AGRO"><label for="c3">AGRO</label>
+      </div>
+      <label class="f" style="margin-top:16px">Niveau <em>*</em></label>
+      <div class="seg">
+        <input type="radio" id="n1" name="niveau" value="L2" required><label for="n1">L2</label>
+        <input type="radio" id="n2" name="niveau" value="L3"><label for="n2">L3</label>
+        <input type="radio" id="n3" name="niveau" value="Master"><label for="n3">Master</label>
+      </div>
+      <div style="margin-top:16px"><label class="f" for="filiere">Filière <em>*</em></label><input id="filiere" type="text" name="filiere" required placeholder="Ex. Économie, Gestion, Agronomie..."></div>
+
+      <div class="sec">3. Ton projet</div>
+      <div class="grid">
+        <div class="full"><label class="f" for="titre">Nom ou titre du projet <em>*</em></label><input id="titre" type="text" name="titre_projet" required></div>
+        <div><label class="f" for="secteur">Secteur <em>*</em></label>
+          <select id="secteur" name="secteur" required>
+            <option value="">Choisir</option>
+            <option>Agriculture et agroalimentaire</option><option>Commerce et distribution</option><option>Services</option><option>Numérique et technologie</option><option>Éducation et formation</option><option>Santé</option><option>Finance et microfinance</option><option>Environnement et énergie</option><option>Artisanat et industrie</option><option>Autre</option>
+          </select></div>
+        <div><label class="f" for="stade">Où en es-tu ? <em>*</em></label>
+          <select id="stade" name="stade" required>
+            <option value="">Choisir</option><option>Idée</option><option>Projet en préparation</option><option>Premiers clients ou prototype</option><option>Activité déjà lancée</option>
+          </select></div>
+        <div class="full"><label class="f" for="resume">Ton projet en quelques lignes <em>*</em></label>
+          <textarea id="resume" name="resume_projet" required maxlength="800" placeholder="Le problème, ta solution, tes clients cibles."></textarea>
+          <div class="counter"><span id="cnt">0</span> / 800</div></div>
+      </div>
+
+      <div class="sec">4. Pièces à joindre</div>
+      <div class="grid">
+        <div class="full"><label class="f" for="note">Note de présentation du projet <em>*</em></label>
+          <div class="file"><input id="note" type="file" name="note_projet" accept=".pdf,.doc,.docx" required><div class="name"></div></div>
+          <div class="hint">2 pages maximum : problème, solution, cible, marché. PDF ou Word.</div></div>
+        <div class="full"><label class="f" for="lettre">Lettre de motivation <em>*</em></label>
+          <div class="file"><input id="lettre" type="file" name="lettre_motivation" accept=".pdf,.doc,.docx" required><div class="name"></div></div>
+          <div class="hint">PDF ou Word.</div></div>
+        <div class="full"><label class="f" for="cartef">Copie de la carte d'étudiant <em>*</em></label>
+          <div class="file"><input id="cartef" type="file" name="copie_carte_etudiant" accept=".pdf,.jpg,.jpeg,.png" required><div class="name"></div></div>
+          <div class="hint">Photo ou scan, recto lisible.</div></div>
+      </div>
+
+      <div class="sec">5. Engagement</div>
+      <label class="check"><input type="checkbox" name="engagement_formation" value="Oui" required><span>Je m'engage à suivre l'intégralité de la formation si je suis inscrit(e). <em style="color:var(--or);font-style:normal">*</em></span></label>
+      <label class="check"><input type="checkbox" name="consentement_donnees" value="Oui" required><span>J'accepte que mes informations soient utilisées par le comité d'organisation uniquement pour ce programme. <em style="color:var(--or);font-style:normal">*</em></span></label>
+
+      <button class="go" type="submit" id="btn">Envoyer ma candidature</button>
+      <div class="msg" id="msg" role="alert"></div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <span class="tag">De l'idée à l'entreprise, ose entreprendre !</span>
+  Comité d'organisation · AMESEG
+  <div class="pills"><span>UFR SEG</span><span>IPSL</span><span>AGRO</span><span>Incubateur</span></div>
+</footer>
+
+<script>
+(function(){
+  var DEADLINE=Date.UTC(2026,11,17,0,0,0); // fin du 16 décembre 2026, heure de Dakar (GMT)
+  var f=document.getElementById('f'),msg=document.getElementById('msg'),btn=document.getElementById('btn');
+  if(Date.now()>=DEADLINE){f.hidden=true;document.getElementById('closed').hidden=false;}
+  var r=document.getElementById('resume'),cnt=document.getElementById('cnt');
+  r.addEventListener('input',function(){cnt.textContent=r.value.length;});
+  var MAX=8*1024*1024;
+  Array.prototype.forEach.call(f.querySelectorAll('input[type=file]'),function(inp){
+    inp.addEventListener('change',function(){
+      var box=inp.parentNode,n=box.querySelector('.name');
+      if(inp.files[0]){box.classList.add('has');n.textContent=inp.files[0].name+' ('+(inp.files[0].size/1048576).toFixed(1)+' Mo)';}
+      else{box.classList.remove('has');n.textContent='';}
+    });
+  });
+  function err(t){msg.className='msg err';msg.textContent=t;msg.scrollIntoView({behavior:'smooth',block:'center'});}
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); msg.className='msg';
+    if(Date.now()>=DEADLINE){err('Les candidatures sont closes.');return;}
+    if(!f.checkValidity()){f.reportValidity();return;}
+    var total=0;Array.prototype.forEach.call(f.querySelectorAll('input[type=file]'),function(i){if(i.files[0])total+=i.files[0].size;});
+    if(total>MAX){err('Tes fichiers font '+(total/1048576).toFixed(1)+' Mo au total. La limite est de 8 Mo : compresse-les (PDF ou photo plus légère) puis réessaie.');return;}
+    btn.disabled=true;btn.textContent='Envoi en cours...';
+    fetch('/candidature',{method:'POST',body:new FormData(f)})
+      .then(function(res){return res.json().catch(function(){return {ok:false};}).then(function(j){if(!res.ok||!j.ok)throw new Error(j.error||'');window.location.href='/merci';});})
+      .catch(function(e){btn.disabled=false;btn.textContent='Envoyer ma candidature';err(e.message||"L'envoi n'a pas abouti. Vérifie ta connexion et réessaie. Si le problème continue, contacte le comité d'organisation.");});
+  });
+})();
+</script>
+</body>
+</html>
