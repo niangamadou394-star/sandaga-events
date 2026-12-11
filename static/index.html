@@ -17,23 +17,22 @@ html{scroll-behavior:smooth}
 body{font-family:Montserrat,system-ui,sans-serif;background:var(--cr);color:var(--es);line-height:1.5;-webkit-font-smoothing:antialiased}
 .hero{background:linear-gradient(180deg,var(--es),var(--es2));color:var(--crw);padding:28px 22px 90px;position:relative;overflow:hidden;clip-path:ellipse(140% 100% at 50% 0%)}
 .wrap{max-width:860px;margin:0 auto}
-.logo{display:inline-block;background:var(--crw);border-radius:14px;padding:9px 14px}
-.logo img{height:46px;display:block}
+.logo{display:inline-block}
+.logo img{height:88px;width:auto;display:block}
 .kicker{font-family:Caveat,cursive;color:var(--or);font-size:2.2rem;margin-top:36px;transform:rotate(-2deg);display:inline-block}
 h1{font-family:'DM Serif Display',serif;font-style:italic;font-weight:400;font-size:clamp(4.2rem,17vw,8.5rem);line-height:.9}
 .h1b{font-family:Montserrat;font-weight:800;color:var(--or);font-size:clamp(1.7rem,7vw,3.4rem);letter-spacing:.02em;line-height:1.05}
 .h1c{font-family:Caveat,cursive;font-size:clamp(2rem,7vw,3.2rem);display:inline-block;border-bottom:4px solid var(--or);line-height:1.1;margin-top:6px}
 .cup{position:absolute;right:-60px;top:30px;width:300px;height:300px;border-radius:50%;background:var(--crw);opacity:.08}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.chip{border:1.5px solid rgba(255,250,242,.35);border-radius:999px;padding:7px 15px;font-weight:600;font-size:.92rem}
-.chip.hot{background:var(--or);border-color:var(--or)}
-main{padding:0 18px 60px;margin-top:-50px;position:relative}
-.card{background:var(--crw);border-radius:22px;padding:28px 22px;box-shadow:10px 10px 0 var(--es);margin-bottom:28px;border:1.5px solid var(--line)}
+.facts{margin-top:24px;font-weight:600;font-size:.98rem;color:#E8D4BE;line-height:1.7}
+.facts .hot{display:block;color:var(--or);font-weight:800;font-size:1.12rem}
+main{padding:0 18px 60px;margin-top:-20px;position:relative}
+.card{padding:30px 4px 10px;margin-bottom:10px}
 .card h2{font-family:Caveat,cursive;color:var(--or);font-size:2.3rem;line-height:1;margin-bottom:6px}
 .card p.lead{color:var(--mu);font-size:.95rem;margin-bottom:18px}
 .tl{list-style:none;border-left:3px solid var(--line);margin-left:8px}
 .tl li{position:relative;padding:0 0 16px 22px}
-.tl li:before{content:"";position:absolute;left:-10px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--es);box-shadow:0 0 0 4px var(--crw)}
+.tl li:before{content:"";position:absolute;left:-10px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--es);box-shadow:0 0 0 4px var(--cr)}
 .tl li.o:before{background:var(--or)}
 .tl b{font-family:'Bebas Neue';font-size:1.7rem;font-weight:400;display:block;line-height:1}
 .tl span{font-weight:600}
@@ -85,10 +84,8 @@ footer .tag{font-family:Caveat,cursive;color:var(--or);font-size:1.9rem;display:
     <div class="h1b">ENTREPRENEURIAL</div>
     <span class="h1c">&amp; The Best Project</span>
     <div class="facts">
-      <span class="chip hot">Date limite : 16 décembre 2026</span>
-      <span class="chip">55 places</span>
-      <span class="chip">Formation gratuite</span>
-      <span class="chip">L2 · L3 · Master</span>
+      <span class="hot">Date limite : 16 décembre 2026</span>
+      55 places · Formation gratuite<br>L2, L3 et Master
     </div>
   </div>
 </header>
