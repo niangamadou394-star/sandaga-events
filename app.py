@@ -60,9 +60,13 @@ except Exception as e:  # base pas encore prête : on réessaiera à la premièr
     print("init_db différé :", e)
 
 
+PUBLIC_URL = os.environ.get("PUBLIC_URL", "https://cafe-entrepreneurial-7tr2.onrender.com")
+
+
 @app.get("/")
 def index():
-    return send_from_directory(STATIC, "index.html")
+    from flask import redirect
+    return redirect(PUBLIC_URL, 302)
 
 
 @app.get("/merci")
