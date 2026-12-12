@@ -109,7 +109,7 @@ footer .tag{font-family:Caveat,cursive;color:var(--or);font-size:1.9rem;display:
     <p class="lead">Tous les champs marqués <em style="color:var(--or);font-style:normal">*</em> sont obligatoires. Les fichiers doivent faire moins de 8 Mo au total.</p>
     <div id="closed" class="closed" hidden>Les candidatures sont closes depuis le 16 décembre 2026. Merci à toutes et à tous !</div>
 
-    <form id="f" name="candidature-cafe-entrepreneurial" method="POST" enctype="multipart/form-data" action="/candidature">
+    <form id="f" name="candidature-cafe-entrepreneurial" method="POST" enctype="multipart/form-data" action="https://cafe-entrepreneurial-ugb.onrender.com/candidature">
       <p class="hp"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
       <div class="sec">1. Identité</div>
@@ -184,6 +184,8 @@ footer .tag{font-family:Caveat,cursive;color:var(--or);font-size:1.9rem;display:
 
 <script>
 (function(){
+  var API='https://cafe-entrepreneurial-ugb.onrender.com';
+  try{fetch(API+'/healthz',{mode:'no-cors',cache:'no-store'});}catch(e){}
   var DEADLINE=Date.UTC(2026,11,17,0,0,0); // fin du 16 décembre 2026, heure de Dakar (GMT)
   var f=document.getElementById('f'),msg=document.getElementById('msg'),btn=document.getElementById('btn');
   if(Date.now()>=DEADLINE){f.hidden=true;document.getElementById('closed').hidden=false;}
@@ -204,10 +206,10 @@ footer .tag{font-family:Caveat,cursive;color:var(--or);font-size:1.9rem;display:
     if(!f.checkValidity()){f.reportValidity();return;}
     var total=0;Array.prototype.forEach.call(f.querySelectorAll('input[type=file]'),function(i){if(i.files[0])total+=i.files[0].size;});
     if(total>MAX){err('Tes fichiers font '+(total/1048576).toFixed(1)+' Mo au total. La limite est de 8 Mo : compresse-les (PDF ou photo plus légère) puis réessaie.');return;}
-    btn.disabled=true;btn.textContent='Envoi en cours...';
-    fetch('/candidature',{method:'POST',body:new FormData(f)})
-      .then(function(res){return res.json().catch(function(){return {ok:false};}).then(function(j){if(!res.ok||!j.ok)throw new Error(j.error||'');window.location.href='/merci';});})
-      .catch(function(e){btn.disabled=false;btn.textContent='Envoyer ma candidature';err(e.message||"L'envoi n'a pas abouti. Vérifie ta connexion et réessaie. Si le problème continue, contacte le comité d'organisation.");});
+    btn.disabled=true;btn.textContent='Envoi en cours...';var slow=setTimeout(function(){btn.textContent='Envoi en cours, ne ferme pas la page...';},6000);
+    fetch(API+'/candidature',{method:'POST',body:new FormData(f)})
+      .then(function(res){return res.json().catch(function(){return {ok:false};}).then(function(j){if(!res.ok||!j.ok)throw new Error(j.error||'');clearTimeout(slow);window.location.href='/merci';});})
+      .catch(function(e){clearTimeout(slow);btn.disabled=false;btn.textContent='Envoyer ma candidature';err(e.message||"L'envoi n'a pas abouti. Vérifie ta connexion et réessaie. Si le problème continue, contacte le comité d'organisation.");});
   });
 })();
 </script>

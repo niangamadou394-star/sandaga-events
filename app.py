@@ -75,6 +75,18 @@ def logo():
     return send_from_directory(STATIC, "logo.png", max_age=86400)
 
 
+ALLOWED_ORIGINS = {o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "").split(",") if o.strip()}
+
+
+@app.after_request
+def cors(resp):
+    origin = request.headers.get("Origin", "")
+    if origin and (origin in ALLOWED_ORIGINS or origin.endswith(".onrender.com")):
+        resp.headers["Access-Control-Allow-Origin"] = origin
+        resp.headers["Vary"] = "Origin"
+    return resp
+
+
 @app.get("/healthz")
 def health():
     return "ok"

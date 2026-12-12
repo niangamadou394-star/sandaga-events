@@ -1,5 +1,14 @@
 services:
   - type: web
+    name: cafe-entrepreneurial
+    runtime: static
+    buildCommand: echo ok
+    staticPublishPath: ./static
+    routes:
+      - type: rewrite
+        source: /merci
+        destination: /merci.html
+  - type: web
     name: cafe-entrepreneurial-ugb
     runtime: python
     plan: free
